@@ -2,5 +2,5 @@
 
 ## Library:
 - [Designs](Product Documentation/Product Designs)
-- [Work Agreement] (Product Documentation/Work Agreement)
-- [Project Charter] (Product Documentation/ Project Charter)
+- [Work Agreement](Product Documentation/Work Agreement)
+- [Project Charter](Product Documentation/ Project Charter)
