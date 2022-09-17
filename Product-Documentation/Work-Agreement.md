@@ -84,6 +84,7 @@ To ensure the style guidelines and readable code standards are being met, the te
 Discord will be used for immediate communication between members on the team. The Webex group chat will be used for backup communication as well as communication with the instructor of the course. Email will be used for communication between the team and client as well as backup communication with the instructor.
 ### EXPECTATIONS FOR MEETINGS AND DELIVERABLES
 All team members, clients, and the instructor are expected to be prepared before all meetings. Deliverables are expected to be high quality and on time every sprint.
-WORK AGREEMENT ENFORCEMENT
+
+### WORK AGREEMENT ENFORCEMENT
 The Scrum Master will be in charge (and thus held responsible) of keeping the team on track making sure that deliverables are being delivered on time and are of high quality. The Product Owner is responsible for advocating on behalf of the client and ensuring that the client’s vision is reflected in the product. 
 
