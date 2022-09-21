@@ -64,7 +64,7 @@ The team will adhere to the following tenets of good repository hygiene:
 
 
 ### CODE QUALITY
-The project will be following Google's guidelines for C++ programming, with slight modifications made where necessary to suit the team and product. All code must be readable by all members of the team. We define “readable code” as code that:
+The project will be following [Google's guidelines for C++ programming](https://google.github.io/styleguide/cppguide.html), with slight modifications made where necessary to suit the team and product. All code must be readable by all members of the team. We define “readable code” as code that:
  - Includes sufficient documentation, both in the source and on the wiki.
  - Employs identifiers that are neither overly terse nor overly verbose.
  - Prioritizes expressiveness over cleverness or brevity. Concise code is encouraged, but not at the expense of legibility.
