@@ -1,4 +1,4 @@
-Abstraction of the verbose boilerplate that is needed for a FastCGI process is very important to the object. These are the different methods the team has come up with to abstract that boilerplate.
+Abstraction of the verbose boilerplate that is needed for a FastCGI process is important to one of the objectives of the project. These are the different methods the team has come up with to abstract that boilerplate.
 
 - Using Preprocessor Directives
   - (e.g. #pragma fleropp loop)
