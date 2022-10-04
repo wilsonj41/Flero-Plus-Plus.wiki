@@ -1,0 +1,3 @@
+![test](uploads/2c889119c0269ccb83323496b2cf1ff0/test.png)
+
+This sequence diagram describes the actors involved throughout the lifetime of a request that is handled by Flero++. On the left half are actors external to Flero++, and on the right are the MVC framework components within Flero++. These two halves communicate via the `FCGIHandler` class, which contains the FastCGI event loop that awaits new requests proxied via the `mod_proxi_fcgi` Apache module.
