@@ -7,3 +7,4 @@
 2. [FastCGI Abstraction](Designs/FastCGI Abstraction)
 3. [Flero++ Sequence Diagram](Designs/Sequence Diagram)
 4. [Recompile-If Pseudocode](Designs/Recompile)
+5. [Configuration File for FPM](Designs/ConfigurationFile)
