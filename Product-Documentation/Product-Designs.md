@@ -5,5 +5,5 @@
 ### Links to the various designs that the team has mocked up.
 1. [Flero++ Web Framework Flowchart](https://drive.google.com/file/d/1qoL4zxzu8hp5Cep6m_aS5XZswFuCJnZ2/view?usp=sharing)
 2. [FastCGI Abstraction](Designs/FastCGI Abstraction)
-3. [Flero++ Sequence Diagram](Desgins/Sequence Diagram)
+3. [Flero++ Sequence Diagram](Designs/Sequence Diagram)
 
