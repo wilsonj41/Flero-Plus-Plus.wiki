@@ -4,5 +4,4 @@
   - [Work Agreement](Product Documentation/Work Agreement)
   - [Project Charter](Product Documentation/Project Charter)
   - [Research Material](Product Documentation/Research Material)
-     - [Object Relational Model research](Research Material/ORM)
 - [Sprint Documentation](Sprint Documentation)
