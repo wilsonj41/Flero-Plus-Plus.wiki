@@ -1,7 +1,7 @@
 # Research Material
 This page contains documentation of the group's "corporate knowledge"&mdash;a collection of research topics and other points of interest related to Flero++.
 
-## Researching the Competition
+## The Competition
 - [Django Overview](https://docs.google.com/document/d/1J3zzQW9A28l4lYUGZAKyoKZMF5EtD9irTpNQyHGy7Rs/edit?usp=sharing)
 - [Flask Overview](https://docs.google.com/document/d/1MJ-Y-onPSGqoaX7VMTruXVCemvNd3xGWABEaPOTS-2c/edit?usp=sharing)
 - [Laravel Overview](https://docs.google.com/document/d/1l_B4w0xaErG-lhfwO9cq4HlPo0fIc4o20mjPICqDmDg/edit?usp=sharing)
