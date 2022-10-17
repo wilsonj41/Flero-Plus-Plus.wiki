@@ -13,4 +13,4 @@ This page contains software models/designs that the team has mocked up.
 - [Configuration File for FPM](Designs/ConfigurationFile)
 
 ### Pseudocode
-- [Recompile-If Pseudocode](Designs/Recompile)
+- [Recompile-If Pseudocode](Designs/Recompile-If Pseudocode)
