@@ -5,3 +5,5 @@
   - [Project Charter](Product Documentation/Project Charter)
   - [Research Material](Product Documentation/Research Material)
 - [Sprint Documentation](Sprint Documentation)
+  - [Meeting Agendas](Sprint Documentation/Meeting Agendas)
+
