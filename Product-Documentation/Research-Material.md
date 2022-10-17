@@ -8,3 +8,4 @@ This page contains links to the research of various web frameworks we surveyed a
 - [Oats++](https://docs.google.com/document/d/1vb_iX_9l-y8m5QqhxmBWSgwITSyU5derMzfY3CddcwU/edit?usp=sharing)
 - [Boost.PropertyTree research](Research Material/PropertyTree)
 - [Object Relational Model research](Research Material/ORM)
+- [User-Defined Literals](Research Material/User-Defined Literals)
