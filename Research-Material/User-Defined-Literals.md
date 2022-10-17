@@ -57,8 +57,14 @@ int main() {
 ```
 
 This example would ultimately have to be extended, as it is missing a couple of key features:
-1. It is insensitive to indentation in the source file. We would have to look into introspection techniques (which are not very robust in C++) to accomplish this.
+1. It is insensitive to indentation in the source file. We would have to look into introspection techniques (which are not very robust in C++; maybe `std::source_location`?) to accomplish this.
 2. It does not support format strings.
 3. It does not support writing to an arbitrary output stream due to the aforementioned restrictions on the signatures of UDLs. Some potential resolutions for this issue include: passing by template parameter, using some sort of proxy function object paired with `std::bind`, or using `std::ios::rdbuf` to replace `std::cout`'s `streambuf`.  
 
-In spite of these hurdles, this solution could be quite elegant, as it eschews any dependency on custom external preprocessing and thereby minimizes compile-time overhead.  
+In spite of these hurdles, this solution could be quite elegant, as it eschews any dependency on custom external preprocessing and thereby minimizes compile-time overhead. 
+
+### Further Reading
+
+- [cppreference: User-defined literals](https://en.cppreference.com/w/cpp/language/user_literal) 
+- [TMI on UDLs: Mechanics, Uses, and Abuses of User-Defined Literals - Stephen Dewhurst - CppCon 2019](https://www.youtube.com/watch?v=gxMiiI19VnQ)
+- [Embracing User Defined Literals Safely for Types that Behave as though Built-in - Pablo Halpern](https://www.youtube.com/watch?v=0p_RCdoxn5w)
