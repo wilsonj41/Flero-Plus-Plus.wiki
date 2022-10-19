@@ -1,4 +1,3 @@
-## Midterm Presentation
 This page contains information for the midterm presentation.
 
 ### Scope
