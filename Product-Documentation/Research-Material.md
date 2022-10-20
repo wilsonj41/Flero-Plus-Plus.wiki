@@ -13,4 +13,4 @@ This page contains documentation of the group's "corporate knowledge"&mdash;a co
 ## Implementation Details
 - [Boost.PropertyTree research](Research Material/PropertyTree)
 - [User-Defined Literals](Research Material/User-Defined Literals)
-- [GNUCgicc](Research Material/GNUCgicc)
+- [GNUCgicc](Research Material/Report on GNUCgicc)
