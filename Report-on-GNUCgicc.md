@@ -66,8 +66,6 @@ cout << img().set("src","file.jpg").set("alt","description");
 ```
 
 ## Author's Opinions of GNUCgicc
-
-### Feasibility of using this library with FastCGI and overall our FPM
 I believe that this library is very much in line with our goal to build an HTML templating system for our web framework. It simplifies many of the tedious portions of HTML writing and form handling for CGI application developers. The team plans to make some improvements to this library. Currently, this library still requires CGI application developers to explicitly call the insertion operator to the output stream (Example: cout << .....). We would like to obfuscate that and make it more streamlined with the possible use of User-defined literals (another research topic we are looking into). In terms of actual support of this library to FastCGI protocols, we have also found that this library does support FastCGI. This is the [source code](https://www.gnu.org/software/cgicc/manual/da/d67/fcgi-test_8cpp-source.html) to test FastCGI compatibility.
 
 
