@@ -7,6 +7,9 @@ This page contains documentation of the group's "corporate knowledge"&mdash;a co
 - [Laravel Overview](https://docs.google.com/document/d/1l_B4w0xaErG-lhfwO9cq4HlPo0fIc4o20mjPICqDmDg/edit?usp=sharing)
 - [Oats++ Overview](https://docs.google.com/document/d/1vb_iX_9l-y8m5QqhxmBWSgwITSyU5derMzfY3CddcwU/edit?usp=sharing)
 
+## Future Implementation Research
+- [Multithreading](Multi-threading-Plug-and-Play-Prototype)
+
 ## Software Design Concepts
 - [Object Relational Model research](Research Material/ORM)
 
