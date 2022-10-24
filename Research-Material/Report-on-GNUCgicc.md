@@ -75,6 +75,7 @@ Originally, HTML would have to be written in this verbose way:
 With the Cgicc library this is simplified and streamlined more:
 
 ![image](uploads/f966edc06a3162e888e95863c77675b1/image.png)
+
 Although, even with the library there can still be improvements made to it.
 
 
