@@ -69,9 +69,11 @@ cout << img().set("src","file.jpg").set("alt","description");
 **Note**: this is all within the generate function defined in HelloWorldView (which itself is a class implementing the Iview interface)
 
 Originally, HTML would have to be written in this verbose way:
+
 ![image](uploads/adff3d2f9238995b3b3febce6a86d4fb/image.png)
 
 With the Cgicc library this is simplified and streamlined more:
+
 ![image](uploads/f966edc06a3162e888e95863c77675b1/image.png)
 Although, even with the library there can still be improvements made to it.
 
