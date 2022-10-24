@@ -65,6 +65,17 @@ You can also chain set() method calls like this:
 cout << img().set("src","file.jpg").set("alt","description");
 ```
 
+### Example of the Cgicc library working in flero++
+**Note**: this is all within the generate function defined in HelloWorldView (which itself is a class implementing the Iview interface)
+
+Originally, HTML would have to be written in this verbose way:
+![image](uploads/adff3d2f9238995b3b3febce6a86d4fb/image.png)
+
+With the Cgicc library this is simplified and streamlined more:
+![image](uploads/f966edc06a3162e888e95863c77675b1/image.png)
+Although, even with the library there can still be improvements made to it.
+
+
 ## Author's Opinions of GNUCgicc
 I believe that this library is very much in line with our goal to build an HTML templating system for our web framework. It simplifies many of the tedious portions of HTML writing and form handling for CGI application developers. The team plans to make some improvements to this library. Currently, this library still requires CGI application developers to explicitly call the insertion operator to the output stream (Example: cout << .....). We would like to obfuscate that and make it more streamlined with the possible use of User-defined literals (another research topic we are looking into). In terms of actual support of this library to FastCGI protocols, we have also found that this library does support FastCGI. This is the [source code](https://www.gnu.org/software/cgicc/manual/da/d67/fcgi-test_8cpp-source.html) to test FastCGI compatibility.
 
