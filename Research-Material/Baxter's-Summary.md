@@ -25,5 +25,4 @@ and simply include it in both source files.
 
 ## 3.5 EXP54-CPP. Do not access an object outside of its lifetime
 
-## OOP53-CPP. Write constructor member initializers in the canonical
-order
+## 10.4 OOP53-CPP. Write constructor member initializers in the canonical order
