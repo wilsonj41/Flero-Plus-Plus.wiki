@@ -24,5 +24,49 @@ inline int foo = 42;
 and simply include it in both source files.
 
 ## 3.5 EXP54-CPP. Do not access an object outside of its lifetime
+Respecting object lifetime is another fundamental aspect of writing safe C++ that avoids UB. Attempting to use an object outside of its lifetime may result in UB. The following basic anti-patterns are implicated:
+- Attempting to interact with or manipulate an object before storage has been allocated and initialization has been completed.
+- Attempting to interact with or manipulate an object after its destructor has been called and its associated storage has been deallocated.
+
+The following is a classic example of attempted access to a heap-allocated uninitialized object through a pointer:
+```c++
+struct Foo {
+    void bar();
+};
+
+void main() {
+    Foo *foo;
+    foo->bar(); // don't do this!
+}
+```
+
+In order to properly begin the pointer's lifetime, a call to `operator new` is necessary (or placement `operator new` if the memory has been pre-allocated), alongside a corresponding call to  `operator delete`.
+```c++
+struct Foo {
+    void bar();
+};
+
+void main() {
+    Foo *foo = new Foo;
+    foo->bar();
+    delete foo;
+}
+```
+
+Or, even better, use a `std::unique_ptr` smart pointer:
+```c++
+#include <memory>
+
+struct Foo {
+    void bar();
+};
+
+void main() {
+    auto foo = std::make_unique<Foo>();
+    foo->bar();
+}
+```
+
+
 
 ## 10.4 OOP53-CPP. Write constructor member initializers in the canonical order
