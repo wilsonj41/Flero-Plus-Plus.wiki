@@ -8,7 +8,7 @@ This page contains documentation of the group's "corporate knowledge"&mdash;a co
 - [Oats++ Overview](https://docs.google.com/document/d/1vb_iX_9l-y8m5QqhxmBWSgwITSyU5derMzfY3CddcwU/edit?usp=sharing)
 
 ## Future Implementation Research
-- [Multithreading](Multi-threading-Plug-and-Play-Prototype)
+- [Multithreading for Flero++_FPM](Multi-threading-Plug-and-Play-Prototype)
 
 ## Software Design Concepts
 - [Object Relational Model research](Research Material/ORM)
