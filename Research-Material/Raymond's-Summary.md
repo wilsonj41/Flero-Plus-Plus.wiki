@@ -28,7 +28,7 @@ void f() {
 ## 3.4 EXP53-CPP. Do not read uninitialized memory
 A basic summary of this standard is to not read from memory that has not been initialized since it could lead to undefined behavior in the program. In other words, until you have initialized a variable or a pointer with a value or address, you should not try to read or use any data from it.
 
-##12.2.2.3.1 If no operand of an operator in an expression has a type that is a class or an enumeration, the operator is assumed to be a built-in operator and interpreted according to [expr.compound].
+## 12.2.2.3.1 If no operand of an operator in an expression has a type that is a class or an enumeration, the operator is assumed to be a built-in operator and interpreted according to [expr.compound].
 Unless the operands have a class or enum type, the operator used to compute them will be assumed to be built-in. Here is an example from the standard:
 ```
 struct String {
