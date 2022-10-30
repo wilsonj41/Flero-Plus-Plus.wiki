@@ -72,7 +72,7 @@ void main() {
 ## 10.4 OOP53-CPP. Write constructor member initializers in the canonical order
 The C++ Standard specifies that the order of member initialization is independent of the ordering of the member initializer list. The following order is always used:
 1. For the constructor of the most-derived class, `virtual` base classes are initialized according to a depth-first traversal of the DAG of base classes in the base-specifier list.
-2. Then, direct (i.e., non-`virtual`) base classes are initialized according to a depth-first traversal of the DAG of base classes in the base-specifier list.
+2. Then, direct (i.e., non-`virtual`) base classes are initialized according to the order in which they appear in the base-specifier list.
 3. Then, non-`static` data members are initialized *in the order of declaration in the class definition*.
 4. Finally, the body of the constructor is executed.
 
