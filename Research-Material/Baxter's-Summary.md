@@ -1,7 +1,7 @@
 # Summary of Best Practices
 
 ## 2.11 DCL60-CPP. Obey the one-definition rule
-In order to avoid *undefined behavior* (UB), the C++ standard restricts most objects to a single definition throughout the program. Specifically, the *one-definition rule* (ODR) requires that every non-`inline` variable or function be singly-defined across all translation units.
+In order to avoid *undefined behavior* (UB), the C++ Standard restricts most objects to a single definition throughout the program. Specifically, the *one-definition rule* (ODR) requires that every non-`inline` variable or function be singly-defined across all translation units.
 
 Consider the following example:
 ```c++
@@ -70,3 +70,46 @@ void main() {
 
 
 ## 10.4 OOP53-CPP. Write constructor member initializers in the canonical order
+The C++ Standard specifies that the order of member initialization is independent of the ordering of the member initializer list. The following order is always used:
+1. For the constructor of the most-derived class, `virtual` base classes are initialized according to a depth-first traversal of the DAG of base classes in the base-specifier list.
+2. Then, direct (i.e., non-`virtual`) base classes are initialized according to a depth-first traversal of the DAG of base classes in the base-specifier list.
+3. Then, non-`static` data members are initialized *in the order of declaration in the class definition*.
+4. Finally, the body of the constructor is executed.
+
+Consider the following example:
+
+```c++
+struct B {
+    int n;
+    B(int x) : n{x} {}
+};
+ 
+struct X : virtual B { X() : B{1} {} };
+struct Y : virtual B { Y() : B{2} {} };
+struct AA : X, Y {
+    int m;
+    AA() : B{3}, X{}, Y{}, m{42} {
+        std::cout << "AA c-tor called\n"; 
+    } 
+};
+```
+When initializing an object of type `AA`:
+```c++
+AA a;
+```
+1. `B::B(int)` is called once for `AA` (the most-derived class).
+2. `X::X()` and `Y::Y()` are called, in that order.
+3. `AA::m` is initialized with a value of `42`.
+4. The body of `AA:AA()` is executed.
+
+For the purposes of writing C++ code free of UB, the key takeaway here is that the order of your initializer list should respect the canonical order of initialization as defined by the C++ Standard. If you do not follow the canonical order and have member initializers dependent on other members, you may encounter a situation wherein a dependency only *appears* to have already been initialized:
+
+```c++
+class C {
+    int dependsOnSomeVal;
+    int someVal;
+  public:
+    // someVal is not initialized before initializing dependsOnSomeVal
+    C(int val) : someVal{val}, dependsOnSomeVal{someVal + 1} {} 
+};
+```
