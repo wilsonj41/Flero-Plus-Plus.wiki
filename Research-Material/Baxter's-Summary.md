@@ -16,7 +16,7 @@ int a = 42;
 #include "foo.hpp"
 int a = 0; // violates ODR
 ```
-We have a header with variable `a` that has external linkage&mdash;that is, we are telling the compiler "don't worry, this will be defined somewhere else and handled by the linker". We include the header in two source files that compose two different translation units. Both of the source files define `a`, meaning that `a` is multiple-defined and thus violates the ODR, generating an error. The solution to this, of course, would be to only define `a` in one of the two source files. Alternatively, if your compiler supports `>= c++17`, you can declare *and* define `a` as inline in a header file:
+We have a header with variable `a` that has external linkage&mdash;that is, we are telling the compiler "don't worry, this will be defined somewhere else and handled by the linker". We include the header in two source files that compose two different translation units. Both of the source files define `a`, meaning that `a` is multiple-defined and thus violates the ODR, generating an error. The solution to this, of course, would be to only define `a` in one of the two source files. Alternatively, if your compiler supports `>= c++17`, you can declare *and* define `a` as `inline` in a header file:
 ```c++
 // foo.hpp
 inline int foo = 42;
