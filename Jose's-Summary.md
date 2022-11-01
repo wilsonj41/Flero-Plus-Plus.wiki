@@ -118,7 +118,7 @@ public:
   }
 };
 ```
-### *2.10 DCL59-CPP. Do not define an unnamed namespace in a header file*
+## *2.10 DCL59-CPP. Do not define an unnamed namespace in a header file*
 Using unnamed namespace each translation unit has its instance of what is in the namespace that result in unexpected results.
 
 #### *2.10.1 Noncompliant Code Example*
