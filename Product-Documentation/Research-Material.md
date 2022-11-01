@@ -22,4 +22,4 @@ This page contains documentation of the group's "corporate knowledge"&mdash;a co
 Note: Every member on the team was issued to look at three technical standards. Their findings are listed below:
 - [Raymond's Summary](Research Material/Raymond's Summary)
 - [Baxter's Summary](Research Material/Baxter's Summary)
-- [Joses's Summary](Joses's Summary)
+- [Jose's Summary](Jose's Summary)
