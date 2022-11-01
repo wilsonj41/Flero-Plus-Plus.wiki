@@ -23,3 +23,4 @@ Note: Every member on the team was issued to look at three technical standards. 
 - [Raymond's Summary](Research Material/Raymond's Summary)
 - [Baxter's Summary](Research Material/Baxter's Summary)
 - [Jose's Summary](Jose's Summary)
+- [Joey's Summary](Joey's Summary)
