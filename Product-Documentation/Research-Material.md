@@ -17,6 +17,7 @@ This page contains documentation of the group's "corporate knowledge"&mdash;a co
 - [Boost.PropertyTree research](Research Material/PropertyTree)
 - [User-Defined Literals](Research Material/User-Defined Literals)
 - [GNUCgicc](Research Material/Report on GNUCgicc)
+- [Logging Solutions](Research Material/Logging Solutions)
 
 ## Technical Standard overview
 Note: Every member on the team was issued to look at three technical standards. Their findings are listed below:
