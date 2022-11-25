@@ -31,6 +31,11 @@ So what does the class do exactly? Well, in a nutshell, the class allows for eas
 void ExamplePageView::generate() {
    // A quick example.
 
+   // Generates the content type and doc-type boilerplate needed for HTML.
+   std::string content_type("text/html");
+   htmls::gen_html_boiler_plate(content_type);
+
+
    // Initiate the two HTML element streams body and html.
    fleropp_html_stream::HTMLStream<"<html>", "</html>", fleropp_html_stream::dump_on_end> html;
    fleropp_html_stream::HTMLStream<"<body>", "</body>"> body;
@@ -43,6 +48,23 @@ void ExamplePageView::generate() {
 }
 ```
 This was just showing off a simple overview of how to use the HTMLStream class. We will go into more detail on the many aspects of this class further in the tutorial. (I.e., you were not expected to understand much or any of the example shown above, we will go into further detail as we continue with the tutorial).
+
+## Understanding how to generate the boilerplate needed for HTML.
+HTML needs a few lines of boilerplate in order to function properly. These include the content-type and the DOCTYPE tag. In HTMLStream, we have made it easy to generate this boilerplate using the following functions: `fleropp_html_stream::gen_content_type(const std::string &content_type)`, `fleropp_html_stream::gen_html_doctype()`, and `fleropp_html_stream::gen_html_boiler_plate(const std::string &content_type)`. The gen_html_boiler_plate function does the job of both the gen_html_doctype and gen_content_type functions.
+
+```
+void ExamplePageView::generate() {
+   // Generates the content type and doc-type boilerplate needed for HTML.
+   std::string content_type("text/html");
+   htmls::gen_html_boiler_plate(content_type);
+}
+```
+The following c++ code will generate the HTML source page:
+```
+content-type: text/html
+<!DOCTYPE html>
+...
+```
 
 ## Understanding the parameters for an HTMLStream object.
 The class can take in three template parameters (Although, most of the time, it only needs to be supplied with two parameters). The **first parameter** is the start tag of the HTML Element, and the **second parameter** is the HTML Element's end tag. The **third parameter** is optional. It acts as a flag for the end of an HTML web page and tells Fleropp to generate the web page after that stream is closed.
@@ -59,10 +81,10 @@ void ExamplePageView::generate() {
 ```
 
 ## Understanding how to write to an HTMLStream object and close an HTMLStream object.
-It is fairly simple to write to an HTMLStream object. As the name of the class implies, it is a stream; thus, it uses the \<\< operator to write to the stream. The class supports a few options of content that you can write to an HTMLStream object: a string, a cgicc HTMLClass, another HTMLStream object, and a close function.
+It is fairly simple to write to an HTMLStream object. As the name of the class implies, it is a stream; thus, it uses the \<\< operator to write to the stream. The class supports a few options of content that you can write to an HTMLStream object: a string, a cgicc HTMLClass, another HTMLStream object, and the end tag function.
 
 ### String
-Here is an example of writing a string to a HTMLStream object.
+Here is an example of writing a string to an HTMLStream object.
 ```
 void ExamplePageView::generate() {
    fleropp_html_stream::HTMLStream<"<p>", "</p>"> paragraph;
@@ -73,11 +95,13 @@ void ExamplePageView::generate() {
 ```
 
 ### cgicc HTMLClass
-Here is an example of inserting a cgicc HTMLClass object to a HTMLStream object.
+Here is an example of inserting a cgicc HTMLClass object into an HTMLStream object.
 ```
 void ExamplePageView::generate() {
    fleropp_html_stream::HTMLStream<"<body>", "</body>"> body;
-   body << cgicc:p("Hello World!") << fleropp_html_stream::gen_end_tag();
+
+   // You can set the attributes of cgicc HTML element classes using the set method.
+   body << cgicc:p("Hello World!").set("id","demo") << fleropp_html_stream::gen_end_tag();
 
   // For brevity's sake, I am omitting the code necessary to generate the full page.
 }
@@ -85,13 +109,28 @@ void ExamplePageView::generate() {
 Cgicc has all the standard HTML elements defined (Examples being: \<p\>, \<h1\>, etc.). Here is a list of all the [defined classes](https://www.gnu.org/software/cgicc/doc/HTMLClasses_8h.html).
 
 ### another HTMLStream object
-Here is an example of writing a string to a HTMLStream object.
+Here is an example of inserting an HTMLStream object into another HTMLStream object.
 ```
 void ExamplePageView::generate() {
+   fleropp_html_stream::HTMLStream<"<html>", "</html>", fleropp_html_stream::dump_on_end> html;
    fleropp_html_stream::HTMLStream<"<body>", "</body>"> body;
-   body << cgicc:p("Hello World!") << fleropp_html_stream::gen_end_tag();
+   fleropp_html_stream::HTMLStream<"<p>", "</p>"> paragraph;
 
-  // For brevity's sake, I am omitting the code necessary to generate the full page.
+   paragraph << "Hello World!" << fleropp_html_stream::gen_end_tag();
+   body << paragraph << fleropp_html_stream::gen_end_tag();
+   html << body << fleropp_html_stream::gen_end_tag();
+}
+```
+### End tag function
+You have probably already seen this being used in the many examples above. This function basically generates the end Html tag. So an example is \<\body\>.
+```
+void ExamplePageView::generate() {
+   fleropp_html_stream::HTMLStream<"<p>", "</p>"> paragraph;
+
+   // This one line of code represents <p> Hello World! </p>. The gen_end_tag() being replaced by </p>.
+   paragraph << "Hello World!" << fleropp_html_stream::gen_end_tag();
+
+   // For brevity's sake, I am omitting the code necessary to generate the full page.
 }
 ```
 
