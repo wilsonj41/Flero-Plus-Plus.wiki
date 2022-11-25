@@ -41,5 +41,21 @@ void ExamplePageView::generate() {
    fleropp_io::fppout << "Hello World!" << "\n";
 }
 ```
+
+## Creating an endpoint for your webpage on the Fleropp FPM.
+Now that we have the header and source file set up, the next step is creating an endpoint for your webpage. Basically, you are notifying Fleropp FPM that your webpage exists and that a given URL link should lead to that page. You will need to access the Configuration File JSON for the FPM and add a new entry into the endpoint's array. Here is the boilerplate for a new entry:
+```
+{
+            "uri": "/ExamplePage.elf",
+            "dependencies": [{
+                "sharedObject": "obj/ExamplePageView.so",
+                "source": [
+                    "your_folder/ExamplePageView.cpp"
+                ]
+            }]
+        }
+
+```
+So to access this page, the absolute path would be: www.yourWebsiteName.com/ExamplePage.elf
 ## The End
 And that's it! This is all you need for a simple web page in Fleropp. As mentioned above, you will need a few more things added to your webpage's source file if you want to use the various HTML generation libraries that are included in Fleropp. 
