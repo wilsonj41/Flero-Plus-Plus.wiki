@@ -26,7 +26,7 @@ void ExamplePageView::generate() {
 ```
 
 ## Simple overview of the class
-So what does the class do exactly? Well, in a nutshell, the class allows for easy insertion between an HTML element's start and end tag. This class is designed for HTML elements that often contain quite a lot of information in their inner contents (Examples being: \<html\>, \<body\>, \<head\>, etc.). The class simplifies writing to these elements and allows you to write into these elements out of order (breaking the sequential pattern often needed for writing HTML).
+So what does the class do exactly? Well, in a nutshell, the class allows for easy insertion between an HTML element's start and end tag. This class is designed for HTML elements that often contain quite a lot of information in their inner contents (Examples being: \<html\>, \<body\>, \<head\>, etc.). Although with that being said, it doesn't mean you cannot use this class on elements that usually contain less information, like \<p\> or \<h1\>. The class simplifies writing to these elements and allows you to write into these elements out of order (breaking the sequential pattern often needed for writing HTML).
 ```
 void ExamplePageView::generate() {
    // A quick example.
