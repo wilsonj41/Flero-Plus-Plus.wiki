@@ -49,7 +49,7 @@ void ExamplePageView::generate() {
 ```
 This was just showing off a simple overview of how to use the HTMLStream class. We will go into more detail on the many aspects of this class further in the tutorial. (I.e., you were not expected to understand much or any of the example shown above, we will go into further detail as we continue with the tutorial).
 
-## Understanding how to generate the boilerplate needed for HTML.
+## Generating the boilerplate needed for HTML.
 HTML needs a few lines of boilerplate in order to function properly. These include the content-type and the DOCTYPE tag. In HTMLStream, we have made it easy to generate this boilerplate using the following functions: `fleropp_html_stream::gen_content_type(const std::string &content_type)`, `fleropp_html_stream::gen_html_doctype()`, and `fleropp_html_stream::gen_html_boiler_plate(const std::string &content_type)`. The gen_html_boiler_plate function does the job of both the gen_html_doctype and gen_content_type functions.
 
 ```
@@ -66,7 +66,7 @@ content-type: text/html
 ...
 ```
 
-## Understanding the parameters for an HTMLStream object.
+## The parameters for an HTMLStream object.
 The class can take in three template parameters (Although, most of the time, it only needs to be supplied with two parameters). The **first parameter** is the start tag of the HTML Element, and the **second parameter** is the HTML Element's end tag. The **third parameter** is optional. It acts as a flag for the end of an HTML web page and tells Fleropp to generate the web page after that stream is closed.
 
 ```
@@ -80,7 +80,7 @@ void ExamplePageView::generate() {
 
 ```
 
-## Understanding how to write to an HTMLStream object and close an HTMLStream object.
+## Writing to an HTMLStream object and closing an HTMLStream object.
 It is fairly simple to write to an HTMLStream object. As the name of the class implies, it is a stream; thus, it uses the \<\< operator to write to the stream. The class supports a few options of content that you can write to an HTMLStream object: a string, a cgicc HTMLClass, another HTMLStream object, and the end tag function.
 
 ### String
@@ -133,4 +133,61 @@ void ExamplePageView::generate() {
    // For brevity's sake, I am omitting the code necessary to generate the full page.
 }
 ```
+
+## Taking advantage of c++.
+Since we are writing HTML within a programming language, we can fully utilize the features that come with programming languages that HTML natively does not give us. These features being functions/methods, if-statements, for/while-loops, and more.
+
+### Functions
+Instead of writing your code within the generate function, you can define all your HTMLStream objects in different functions. Thus, reducing the size of the generate function and also achieving modularity. An example is:
+```
+namespace example_page_view_util {
+    void defineStyle(htmls::HTMLStream<"<style>","</style>"> &style) {
+        style << "table, th, td { border: 1px solid black; border-collapse: collapse; }" << 
+        htmls::gen_end_tag();
+    }
+}
+
+void ExamplePageView::generate() {
+   using namespace example_page_view_util;
+   // some code that uses the namespace...
+}
+```
+**NOTE**: All free-floating functions in the source file (and header file) MUST be defined within a namespace.
+
+### if-statements and for/while-loops
+There are many things you can do with these two features of the language. I will provide a simple example to illustrate how to use these with HTMLStream objects.
+```
+void ExamplePageView::generate() {
+   fleropp_html_stream::HTMLStream<"<p>", "</p>"> paragraph;
+
+   bool isNight = true;
+
+   if(isNight) {
+     paragraph << "Goodnight World!" << fleropp_html_stream::gen_end_tag();
+   } else {
+     paragraph << "Hello World!" << fleropp_html_stream::gen_end_tag();
+   }
+
+   //The paragraph HTMLStream object should now contain <p> Goodnight World! </p>.
+
+   // For brevity's sake, I am omitting the code necessary to generate the full page.
+}
+```
+```
+void ExamplePageView::generate() {
+   fleropp_html_stream::HTMLStream<"<p>", "</p>"> paragraph;
+   
+   for (int i = 0; i < 5; i++) {
+     paragraph << i << " ";
+   }
+   
+   paragraph << fleropp_html_stream::gen_end_tag();
+
+   //The paragraph HTMLStream object should now contain <p> 0 1 2 3 4  </p>.
+
+   // For brevity's sake, I am omitting the code necessary to generate the full page.
+}
+```
+## The End
+That is the end of the tutorial! Hopefully, this helped in getting somewhat of an understanding as to how to use the HTMLStream effectively in webpage creation. If you want more examples to stare at to better understand how to use HTMLStream, please refer to the file listed as **html_streams_examples**. 
 
