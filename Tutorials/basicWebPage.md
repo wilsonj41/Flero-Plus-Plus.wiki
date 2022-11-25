@@ -1,0 +1,45 @@
+# Tutorial on the boilerplate of webpage creation in Fleropp
+Hello, and welcome to the tutorial on the boilerplate needed for webpage creation in Fleropp! This tutorial will cover the basic header and source files needed to create a webpage using the Fleropp FPM. This tutorial, however, will not explain the inner workings of the boilerplate. With that out of the way, let us begin with the tutorial.
+
+## Header file
+The header file only needs to declare a constructor/destructor and a function that is needed for your webpage to function correctly. Here is the boilerplate for you to copy and paste; please remove any mentions of "Example page view" or any variation.
+```
+#ifndef EXAMPLE_PAGE_VIEW_HPP
+#define EXAMPLE_PAGE_VIEW_HPP
+
+#include <fleropp/IView.hpp>
+
+class ExamplePageView : public IView {
+  public:
+    ExamplePageView() = default; // Page constructor
+    ~ExamplePageView() = default; // Page destructor
+    void generate() override; // The function necessary to generate a page.
+};
+
+#endif /* EXAMPLE_PAGE_VIEW_HPP */
+
+```
+## Source file
+The source file is also fairly bare-bones when you are creating a basic web page in Fleropp. Although, with that being said, the source file will grow slightly once you include the various libraries that we have created in Fleropp for webpage creation (HTML Stream and Literals). Here is the bare-bones boilerplate you will need to get started on a webpage; please remove any mentions of "Example page view" or any variation.
+```
+#include "FleroppIO.hpp"
+#include "ExamplePageView.hpp"
+
+extern "C" {
+    ExamplePageView *allocator() {
+        return new ExamplePageView();
+    }
+
+    void deleter(ExamplePageView *ptr) {
+        delete ptr;
+    }
+
+}
+
+void ExamplePageView::generate() {
+   // This is where your webpage generation code will go.
+   fleropp_io::fppout << "Hello World!" << "\n";
+}
+```
+## The End
+And that's it! This is all you need for a simple web page in Fleropp. As mentioned above, you will need a few more things added to your webpage's source file if you want to use the various HTML generation libraries that are included in Fleropp. 
