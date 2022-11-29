@@ -96,7 +96,7 @@ void TableExampleWithBorderView::generate() {
 
 We use the `fleropp_html_stream::gen_html_boiler_plate` function to conveniently generate the `Content-Type: text/html` header and the `<!DOCTYPE html>` declaration. We then include the basic outer `html`, `head`, and `body` tags that any HTML document worth its salt should have. Note that you are free to indent your HTML however you prefer&mdash;the C++ Standard does not care about whitespace in this scenario, after all.
 
-We are going to be adding a `table` element, so lets add some CSS styling to it in the `head`:
+We are going to be adding a `table` element, so let's add some CSS styling to it in the `head`:
 
 ```c++
 void TableExampleWithBorderView::generate() { 
