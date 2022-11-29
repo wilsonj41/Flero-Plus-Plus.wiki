@@ -1,0 +1,3 @@
+# Creating a Webpage with HTML Literals
+## Motivation
+This tutorial will guide you through the process of creating a simple static webpage using the "HTML Literals" facilities in Flero++. HTML Literals are designed to be a minimal wrapper around the Flero++ `std::ostream`, `fleropp_io::fppout`, allowing the programmer to write "C++ within HTML" without requiring an extra preprocessing step. If you are unfamiliar with the concept/motivation of User Defined Literals (UDLs)/`operator""` in C++, we recommend that you read [the C++ documentation](https://en.cppreference.com/w/cpp/language/user_literal) before continuing with this tutorial.
