@@ -4,6 +4,7 @@ This page contains various tutorials to help set up Fleropp on your system or he
 ## General Fleropp Setup.
 
 ## Webpage creation
-- [basic webpage creation](Tutorials/basicWebPage)
+- [Basic Webpage Creation](Tutorials/basicWebPage)
   - **NOTE**: Please review this page before continuing on with any other webpage creation tutorial.
-- [fleropp_html_stream library](Tutorials/HTMLStream)
+- [`fleropp_html_stream` Library](Tutorials/HTMLStream)
+- [`fleropp_literals` Library](Tutorials/HTMLLiterals)
