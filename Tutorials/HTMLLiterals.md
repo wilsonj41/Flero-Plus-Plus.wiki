@@ -233,6 +233,7 @@ void TableExampleWithBorderView::generate() {
                                                             entry{"John", "Doe", 80}};
 
             // Apply HTML formatting to a 3-tuple of fields
+            // Extra arguments will be ignored in this implementation
             auto print_row = []<typename... Args>(Args&& ...args) {
                 R"(<tr>
                     <td>{}</td>
@@ -246,7 +247,37 @@ void TableExampleWithBorderView::generate() {
 ```
 
 #### `<aside>`
-The functor template defined by this lambda expression will generate a specialization for any number of arguments of any type (we would call this a *variadic* functor) that [*perfectly forwards*](https://en.cppreference.com/w/cpp/utility/forward) its arguments to `fleropp_literals::FormatProxy::operator()`. 
+The functor template defined by this lambda expression will generate a specialization for any number of arguments of any type (we would call this a *variadic* functor template) that [*perfectly forwards*](https://en.cppreference.com/w/cpp/utility/forward) its arguments to `fleropp_literals::FormatProxy::operator()`. Also note that this mainly exists as an example of what you can accomplish with a lambda expression, as a 3-ary functor template would make more sense here given that our table is fixed at three columns:
+
+```c++
+// Replace with this if you prefer
+auto print_row = []<typename T1, 
+                    typename T2, 
+                    typename T3>(T1&& first, T2&& second, T3&& third) {
+                R"(<tr>
+                    <td>{}</td>
+                    <td>{}</td>
+                    <td>{}</td>
+                </tr>)"_f(std::forward<T1>(first),
+                          std::forward<T2>(second),
+                          std::forward<T3>(third));
+};
+```
+
+We could even further simplify this with keyword `auto`:
+
+```c++
+// Replace with this if you prefer
+auto print_row = [](auto first, auto second, auto third) {
+                R"(<tr>
+                    <td>{}</td>
+                    <td>{}</td>
+                    <td>{}</td>
+                </tr>)"_f(first, second, third);
+};
+```
+particularly if we know that `print row` will always be called with actual arguments that are inexpensive to copy (because the formal arguments are now pass-by-value). Pass-by-constant-reference (`const auto&`) would also be acceptable.
+
 #### `</aside>`
 
 At long last, let's put the lambda to use to generate our table and close out the HTML document:
