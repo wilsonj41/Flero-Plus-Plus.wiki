@@ -29,15 +29,7 @@ and the source file:
 
 #include "TableExampleWithBorderView.hpp"
 
-extern "C" {
-    TableExampleWithBorderView *allocator() {
-        return new TableExampleWithBorderView();
-    }
-
-    void deleter(TableExampleWithBorderView *ptr) {
-        delete ptr;
-    }
-}
+INIT_VIEW(TableExampleWithBorderView)
 
 void TableExampleWithBorderView::generate() { /* ... */ }
 ```
