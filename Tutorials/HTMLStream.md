@@ -1,5 +1,5 @@
 # Tutorial on using the fleropp_html_stream namespace.
-Hello, and welcome to the HTML stream tutorial. This tutorial will cover all the basics that you will need in order to use the HTML stream class effectively. **NOTE**: This tutorial assumes that you have already completed the [basic webpage creation tutorial](Tutorials/basicWebPage). This tutorial also assumes that you have some prior experience in creating web pages using HTML.
+Hello, and welcome to the HTML stream tutorial. This tutorial will cover all the basics that you will need in order to use the HTML stream class effectively. **NOTE**: This tutorial assumes that you have already completed the [basic webpage creation tutorial](Tutorials/Tutorial on the boilerplate of webpage creation in Fleropp). This tutorial also assumes that you have some prior experience in creating web pages using HTML.
 
 ## The necessary includes for HTML Stream.
 All that needs to be done is an include statement at the top of the source file for HTML Stream. The HTML Stream class is also compatible with the cgicc's HTMLClasses class. In order to use that, you will also need to include that library.
