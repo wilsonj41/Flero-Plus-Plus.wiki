@@ -3,7 +3,7 @@
 This tutorial will guide you through the process of creating a simple static webpage using the "HTML Literals" facilities in Flero++. HTML Literals are designed to be a minimal wrapper around the Flero++ `std::ostream`, `fleropp_io::fppout`, allowing the programmer to write "C++ within HTML" without requiring an extra preprocessing step. If you are unfamiliar with the concept/motivation of User Defined Literals (UDLs)/`operator""` in C++, we recommend that you read [the C++ documentation](https://en.cppreference.com/w/cpp/language/user_literal) before continuing with this tutorial.
 
 ## Setting Up the View
-As described in [the Basic Webpage Creation tutorial](Tutorials/basicWebPage), we always begin with the header(s) and corresponding source file(s) for the page. In this case, we are creating a simple, static webpage, so only a view is necessary. Let's create the view header:
+As described in [the Basic Webpage Creation tutorial](Tutorials/Tutorial on the boilerplate of webpage creation in Fleropp), we always begin with the header(s) and corresponding source file(s) for the page. In this case, we are creating a simple, static webpage, so only a view is necessary. Let's create the view header:
 
 ```c++
 // File: TableExampleWithBorderView.hpp
