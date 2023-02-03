@@ -25,6 +25,15 @@ The source file is also fairly bare-bones when you are creating a basic web page
 #include "FleroppIO.hpp"
 #include "ExamplePageView.hpp"
 
+INIT_VIEW(ExamplePageView)
+
+void ExamplePageView::generate() {
+   // This is where your webpage generation code will go.
+   fleropp_io::fppout << "Hello World!" << "\n";
+}
+```
+**NOTE:** The INIT_VIEW(Name) function is a C++ macro that generates the following two functions: Allocator and Deleter. These two functions are C functions that are necessary for loading and unloading shared objects from memory. 
+```
 extern "C" {
     ExamplePageView *allocator() {
         return new ExamplePageView();
@@ -34,11 +43,6 @@ extern "C" {
         delete ptr;
     }
 
-}
-
-void ExamplePageView::generate() {
-   // This is where your webpage generation code will go.
-   fleropp_io::fppout << "Hello World!" << "\n";
 }
 ```
 
