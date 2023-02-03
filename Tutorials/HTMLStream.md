@@ -8,16 +8,7 @@ All that needs to be done is an include statement at the top of the source file 
 #include <cgicc/HTMLClasses.h>
 #include "ExamplePageView.hpp"
 
-extern "C" {
-    ExamplePageView *allocator() {
-        return new ExamplePageView();
-    }
-
-    void deleter(ExamplePageView *ptr) {
-        delete ptr;
-    }
-
-}
+INIT_VIEW(ExamplePageView)
 
 void ExamplePageView::generate() {
    // This is where your webpage generation code will go.
