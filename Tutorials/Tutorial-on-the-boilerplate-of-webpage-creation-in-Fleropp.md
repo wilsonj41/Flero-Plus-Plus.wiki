@@ -3,7 +3,7 @@ Hello, and welcome to the tutorial on the boilerplate needed for webpage creatio
 
 ## Header file
 The header file only needs to declare a constructor/destructor and a function that is needed for your webpage to function correctly. Here is the boilerplate for you to copy and paste; please remove any mentions of "Example page view" or any variation.
-```
+```c++
 #ifndef EXAMPLE_PAGE_VIEW_HPP
 #define EXAMPLE_PAGE_VIEW_HPP
 
@@ -21,19 +21,19 @@ class ExamplePageView : public IView {
 ```
 ## Source file
 The source file is also fairly bare-bones when you are creating a basic web page in Fleropp. Although, with that being said, the source file will grow slightly once you include the various libraries that we have created in Fleropp for webpage creation (HTML Stream and Literals). Here is the bare-bones boilerplate you will need to get started on a webpage; please remove any mentions of "Example page view" or any variation.
-```
+```c++
 #include "FleroppIO.hpp"
 #include "ExamplePageView.hpp"
 
 INIT_VIEW(ExamplePageView)
 
-void ExamplePageView::generate() {
+void ExamplePageView::get(const fleropp::io::RequestData& request) {
    // This is where your webpage generation code will go.
-   fleropp_io::fppout << "Hello World!" << "\n";
+   fleropp::io::fppout << "Hello World!" << "\n";
 }
 ```
 **NOTE:** The INIT_VIEW(Name) function is a C++ macro that generates the following two functions: Allocator and Deleter. These two functions are C functions that are necessary for loading and unloading shared objects from memory. 
-```
+```c++
 extern "C" {
     ExamplePageView *allocator() {
         return new ExamplePageView();
@@ -48,17 +48,16 @@ extern "C" {
 
 ## Creating an endpoint for your webpage on the Fleropp FPM.
 Now that we have the header and source file set up, the next step is creating an endpoint for your webpage. Basically, you are notifying Fleropp FPM that your webpage exists and that a given URL link should lead to that page. You will need to access the Configuration File JSON for the FPM and add a new entry into the endpoint's array. Here is the boilerplate for a new entry:
-```
+```json
 {
-            "uri": "/ExamplePage.elf",
-            "dependencies": [{
+    "uri": "/ExamplePage.elf",
+    "dependencies": [{
                 "sharedObject": "obj/ExamplePageView.so",
                 "source": [
                     "your_folder/ExamplePageView.cpp"
                 ]
-            }]
-        }
-
+    }]
+}
 ```
 So to access this page, the absolute path would be: www.yourWebsiteName.com/ExamplePage.elf
 ## The End
