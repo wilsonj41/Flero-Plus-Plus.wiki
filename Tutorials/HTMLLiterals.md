@@ -1,6 +1,6 @@
 # Creating a Webpage with HTML Literals
 ## Motivation
-This tutorial will guide you through the process of creating a simple static webpage using the "HTML Literals" facilities in Flero++. HTML Literals are designed to be a minimal wrapper around the Flero++ `std::ostream`, `fleropp_io::fppout`, allowing the programmer to write "C++ within HTML" without requiring an extra preprocessing step. If you are unfamiliar with the concept/motivation of User Defined Literals (UDLs)/`operator""` in C++, we recommend that you read [the C++ documentation](https://en.cppreference.com/w/cpp/language/user_literal) before continuing with this tutorial.
+This tutorial will guide you through the process of creating a simple static webpage using the "HTML Literals" facilities in Flero++. HTML Literals are designed to be a minimal wrapper around the Flero++ `std::ostream`, `fleropp::io::fppout`, allowing the programmer to write "C++ within HTML" without requiring an extra preprocessing step. If you are unfamiliar with the concept/motivation of User Defined Literals (UDLs)/`operator""` in C++, we recommend that you read [the C++ documentation](https://en.cppreference.com/w/cpp/language/user_literal) before continuing with this tutorial.
 
 ## Setting Up the View
 As described in [the Basic Webpage Creation tutorial](Tutorials/Tutorial on the boilerplate of webpage creation in Fleropp), we always begin with the header(s) and corresponding source file(s) for the page. In this case, we are creating a simple, static webpage, so only a view is necessary. Let's create the view header:
@@ -12,11 +12,11 @@ As described in [the Basic Webpage Creation tutorial](Tutorials/Tutorial on the 
 
 #include <fleropp/IView.hpp>
 
-class TableExampleWithBorderView : public IView {
+class TableExampleWithBorderView : public IView<TableExampleWithBorderView> {
   public:
     TableExampleWithBorderView() = default;
     ~TableExampleWithBorderView() = default;
-    void generate() override;
+    void get(const fleropp::io::RequestData& request) override;
 };
 
 #endif /* TABLE_EXAMPLE_WITH_BORDER_VIEW_HPP */
@@ -31,10 +31,10 @@ and the source file:
 
 INIT_VIEW(TableExampleWithBorderView)
 
-void TableExampleWithBorderView::generate() { /* ... */ }
+void TableExampleWithBorderView::get(const fleropp::io::RequestData& request) { /* ... */ }
 ```
 
-Note that we include the `fleropp/HTMLLiterals.hpp` header, which defines all of the HTML Literals facilities within the `fleropp_literals` namespace. As always, all code related to rendering the view to the client must exist inside/be called from within the overridden `IView::generate` member function.
+Note that we include the `fleropp/HTMLLiterals.hpp` header, which defines all of the HTML Literals facilities within the `fleropp::literals` namespace. As always, all code related to rendering the view to the client must exist inside/be called from within the overridden `IView::generate` member function.
 
 ## A Note on HTML Literal Expressions
 An HTML Literal expression is composed of a [string literal](https://en.cppreference.com/w/cpp/language/string_literal) with a suffix `_h` or `_f` appended to it:
@@ -44,12 +44,12 @@ An HTML Literal expression is composed of a [string literal](https://en.cpprefer
 | "*string*"_h | 1 |
 | "*format-string*"_f(*format-args*) | 2 |
 
-`fleropp_literals::operator"" _h` **(1)** simply writes the contents of *string* to `fleropp_io::fppout`. `fleropp_literals::operator"" _f` **(2)** accepts a [`std::format` string](https://en.cppreference.com/w/cpp/utility/format/format) and inserts *format-args* into *format-string* in the order they are provided before writing to `fleropp_io::fppout`. 
+`fleropp::literals::operator"" _h` **(1)** simply writes the contents of *string* to `fleropp::io::fppout`. `fleropp::literals::operator"" _f` **(2)** accepts a [`std::format` string](https://en.cppreference.com/w/cpp/utility/format/format) and inserts *format-args* into *format-string* in the order they are provided before writing to `fleropp::io::fppout`. 
 
 #### Comparison Chart
-|  | `fleropp_literals::operator"" _h` | `fleropp_literals::operator"" _f` |
+|  | `fleropp::literals::operator"" _h` | `fleropp::literals::operator"" _f` |
 | ------ | :------: | :------: |
-| Writes to `fleropp_io::fppout` | ✔️ | ✔️ |
+| Writes to `fleropp::io::fppout` | ✔️ | ✔️ |
 | Handles format strings. | ❌ | ✔️ |
 | Supports all types of string literal. | ✔️ | ✔️ |
 | Writes LF character (`\n`). | ✔️ | ✔️ | 
@@ -70,9 +70,9 @@ would generate the following response (including LF characters):
 Writing a webpage using HTML Literals should feel fairly natural if you have used other HTML template systems before. We should begin, as always, by including the minimum required elements of any webpage:
 
 ```c++
-void TableExampleWithBorderView::generate() { 
-    using namespace fleropp_literals;  // This is necessary to be able to use the HTML Literals.
-    namespace htmls = fleropp_html_stream;  // For convenience, we recommend a namespace alias.
+void TableExampleWithBorderView::get(const fleropp::io::RequestData& request) { 
+    using namespace fleropp::literals;  // This is necessary to be able to use the HTML Literals.
+    namespace htmls = fleropp::html_stream;  // For convenience, we recommend a namespace alias.
     
     htmls::gen_html_boiler_plate("text/html");  // Generate content type header and doctype.
     "<html>"_h;
@@ -86,14 +86,14 @@ void TableExampleWithBorderView::generate() {
 }
 ```
 
-We use the `fleropp_html_stream::gen_html_boiler_plate` function to conveniently generate the `Content-Type: text/html` header and the `<!DOCTYPE html>` declaration. We then include the basic outer `html`, `head`, and `body` tags that any HTML document worth its salt should have. Note that you are free to indent your HTML however you prefer&mdash;the C++ Standard does not care about whitespace in this scenario, after all.
+We use the `fleropp::html_stream::gen_html_boiler_plate` function to conveniently generate the `Content-Type: text/html` header and the `<!DOCTYPE html>` declaration. We then include the basic outer `html`, `head`, and `body` tags that any HTML document worth its salt should have. Note that you are free to indent your HTML however you prefer&mdash;the C++ Standard does not care about whitespace in this scenario, after all.
 
 We are going to be adding a `table` element, so let's add some CSS styling to it in the `head`:
 
 ```c++
-void TableExampleWithBorderView::generate() { 
-    using namespace fleropp_literals;  // This is necessary to be able to use the HTML Literals.
-    namespace htmls = fleropp_html_stream;  // For convenience, we recommend a namespace alias.
+void TableExampleWithBorderView::get(const fleropp::io::RequestData& request) { 
+    using namespace fleropp::literals;  // This is necessary to be able to use the HTML Literals.
+    namespace htmls = fleropp::html_stream;  // For convenience, we recommend a namespace alias.
     
     htmls::gen_html_boiler_plate("text/html");  // Generate content type header and doctype.
     "<html>"_h;
@@ -167,9 +167,9 @@ If you are concerned about this causing an issue in a web browser (it generally 
 Let's now add some content to the body, including some data that will be used to programmatically populate a `table` element:
 
 ```c++
-void TableExampleWithBorderView::generate() { 
-    using namespace fleropp_literals;  // This is necessary to be able to use the HTML Literals.
-    namespace htmls = fleropp_html_stream;  // For convenience, we recommend a namespace alias.
+void TableExampleWithBorderView::get(const fleropp::io::RequestData& request) { 
+    using namespace fleropp::literals;  // This is necessary to be able to use the HTML Literals.
+    namespace htmls = fleropp::html_stream;  // For convenience, we recommend a namespace alias.
     
     htmls::gen_html_boiler_plate("text/html");  // Generate content type header and doctype.
     "<html>"_h;
@@ -200,9 +200,9 @@ Because HTML Literals are part of any C++ statement, our declaration of a compil
 We also need a way to conveniently print each row in the table&mdash;regardless of the number of entries in the array. A lambda expression is perfect for this:
 
 ```c++
-void TableExampleWithBorderView::generate() { 
-    using namespace fleropp_literals;  // This is necessary to be able to use the HTML Literals.
-    namespace htmls = fleropp_html_stream;  // For convenience, we recommend a namespace alias.
+void TableExampleWithBorderView::get(const fleropp::io::RequestData& request) { 
+    using namespace fleropp::literals;  // This is necessary to be able to use the HTML Literals.
+    namespace htmls = fleropp::html_stream;  // For convenience, we recommend a namespace alias.
     
     htmls::gen_html_boiler_plate("text/html");  // Generate content type header and doctype.
     "<html>"_h;
@@ -239,7 +239,7 @@ void TableExampleWithBorderView::generate() {
 ```
 
 #### `<aside>`
-The functor template defined by this lambda expression will generate a specialization for any number of arguments of any type (we would call this a *variadic* functor template) that [*perfectly forwards*](https://en.cppreference.com/w/cpp/utility/forward) its arguments to `fleropp_literals::FormatProxy::operator()`. Also note that this mainly exists as an example of what you can accomplish with a lambda expression, as a 3-ary functor template would make more sense here given that our table is fixed at three columns:
+The functor template defined by this lambda expression will generate a specialization for any number of arguments of any type (we would call this a *variadic* functor template) that [*perfectly forwards*](https://en.cppreference.com/w/cpp/utility/forward) its arguments to `fleropp::literals::FormatProxy::operator()`. Also note that this mainly exists as an example of what you can accomplish with a lambda expression, as a 3-ary functor template would make more sense here given that our table is fixed at three columns:
 
 ```c++
 // Replace with this if you prefer
@@ -275,9 +275,9 @@ particularly if we know that `print row` will always be called with actual argum
 At long last, let's put the lambda to use to generate our table and close out the HTML document:
 
 ```c++
-void TableExampleWithBorderView::generate() { 
-    using namespace fleropp_literals;  // This is necessary to be able to use the HTML Literals.
-    namespace htmls = fleropp_html_stream;  // For convenience, we recommend a namespace alias.
+void TableExampleWithBorderView::get(const fleropp::io::RequestData& request) { 
+    using namespace fleropp::literals;  // This is necessary to be able to use the HTML Literals.
+    namespace htmls = fleropp::html_stream;  // For convenience, we recommend a namespace alias.
     
     htmls::gen_html_boiler_plate("text/html");  // Generate content type header and doctype.
     "<html>"_h;
