@@ -2,3 +2,5 @@ This page links to all the relevant information that the team has looked at in o
 - [Introduction to ORMs video](https://www.youtube.com/watch?v=dHQ-I7kr_SY)
 - [Simple Python ORM](https://levelup.gitconnected.com/how-i-built-a-simple-orm-from-scratch-in-python-18b50108cfa3)
 - [C++ SQL Database connection library](https://www.sqlapi.com/)
+- [Video Detailing how Eloquent Models work](https://www.youtube.com/watch?v=dhaPri-7QCE)
+- [Laravel Eloquent's Github Repo](https://github.com/illuminate/database/tree/0671596931885ade13ceb34b16e6fa7ed3ea62d8)
