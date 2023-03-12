@@ -84,7 +84,7 @@ void ExamplePageView::post(const fleropp::io::RequestData& request) {
 This class is a bit different in that it is represented as a vector of Post File(s) in the Request Data class. In other words, the `get_post_files()` method in the Request Data object does not return an object but rather a vector of Post File objects. Each Post File object represents one file or entry that was uploaded via the HTTP request. 
 
 ### What is stored in one Post File class?
-Each Post File object has data (the contents of the file represented in a vector of bytes), a name (a string that indicates the form element that the file was attached to in the HTML form), a content type (a string that indicates the content type of the Post File request), and a file name (a string that is the file name).
+Each Post File object has data (the contents of the file represented in a vector of bytes), a name (a string that indicates the form element that the file was attached to in the HTML form), a content type (a string that indicates the content type of the Post File request), and a file name (a string that is the file name). In the next section we will learn how to access these fields.
 ![PostFileRep.drawio](uploads/463f5fc88da5ea2a71af6e9469d4ef9d/PostFileRep.drawio.png)
 
 ### How to use the Post File(s) class
