@@ -9,3 +9,6 @@ This page links to all the relevant information that the team has looked at in o
 - [Laravel Eloquent's Github Repo](https://github.com/illuminate/database/tree/0671596931885ade13ceb34b16e6fa7ed3ea62d8)
 - [Intro to Eloquent Video](https://www.youtube.com/watch?v=ufCAN-bAFn0)
 - [Kinda ok Video on Eloquent](https://www.youtube.com/watch?v=iXxHtwPrQYE)
+
+## UML diagram depicting the layout of the ORM
+![ORMUML.drawio](uploads/2e7f76cdd2866791626c72f9954e076c/ORMUML.drawio.png)
