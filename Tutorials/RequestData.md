@@ -112,7 +112,7 @@ I love you Squidward.
 ```
 **NOTE:** the MIME boundary that is used to delineate the two objects being POSTed to the HTTP server. First one is just a form entry and the second is a file being uploaded on the form.
 
-```
+```c++
 void ExamplePageView::post(const fleropp::io::RequestData& request) {
   // First, storing the vector that is returned by Request Data as a variable for easier access. 
   std::vector<PostFile> files = request.get_post_files();
