@@ -57,5 +57,16 @@ std::vector<std::unordered_map<std::string, std::string>> result =
 s.select("name", "age")
  .from("user_info")
  .run();
+// Get the name and age from the table "user_info"
 ```
 As you can see, Flero++ will return the queried data of type `std::vector<std::unordered_map<std::string, std::string>>`. Each `std::unordered_map` represents one row, with each key being the name of each column and the value being the value of the specified column for that row, and all row data are put into the `std::vector`.
+
+### Where clauses
+Besides that, you can also create where clauses as you would do in a SQL statement:
+```cpp
+auto r = s.select("name", "age")
+.from("user_info")
+.where("id", ">", "10")
+.run();
+// Get name and age in the user_info table for all records with id greater than 10
+```
