@@ -11,4 +11,4 @@ This page contains various tutorials to help set up Fleropp on your system or he
 - [RequestData class](Tutorials/RequestData)
 
 ## Data Retrieval
-- [Database Operations](Tutorial/DatabaseOperations)
+- [Database Operations](Tutorial/Database-Operations)
