@@ -1,6 +1,6 @@
 ## Set up the dev container
 1. Clone this git repository.
-2. Switch branch by running `git checkout yuj53-dev-build-container`.
+2. Switch to any branch you want by running `git checkout [branch-name-here]`.
 3. Make sure that you have at least **Dev Containers** extension installed. The extension looks like the following:
     ![Dev Containers extension info](/uploads/25117a9f2a466c2ab58f48c912bacf3e/Screenshot_2023-03-02_at_4.19.47_PM.png)
     If not, install it here: https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers
