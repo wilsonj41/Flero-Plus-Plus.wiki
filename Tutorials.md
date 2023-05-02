@@ -8,7 +8,7 @@ This page contains various tutorials to help set up Fleropp on your system or he
   - **NOTE**: Please review this page before continuing on with any other webpage creation tutorial.
 - [`fleropp_html_stream` Library](Tutorials/HTMLStream)
 - [`fleropp_literals` Library](Tutorials/HTMLLiterals)
-- [RequestData class](Tutorials/RequestData)
+- [Routing and Parsing handling](Tutorials/RequestData)
 
 ## Data Retrieval
 - [Database Operations](Tutorial/Database-Operations)
