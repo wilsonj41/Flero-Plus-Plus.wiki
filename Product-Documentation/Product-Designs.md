@@ -15,3 +15,6 @@ This page contains software models/designs that the team has mocked up.
 
 ### Pseudocode
 - [Recompile-If Pseudocode](Designs/Recompile-If Pseudocode)
+
+### In-depth Overview of Flero++
+![Fleropp_Flow_Chart_with_DB.drawio](uploads/f7fea57fc13b1dd4f89212ebb6a80f16/Fleropp_Flow_Chart_with_DB.drawio.png)
