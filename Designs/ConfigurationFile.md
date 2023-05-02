@@ -1,27 +1,31 @@
 An example of our FPM configuration file:
 ```json
-{
-    "endpoint": [{
-            "uri": "/helloworld.elf",
-            "dependencies": [{
-                "sharedObject": "helloworld.so",
-                "source": [
-                    "helloworld1.cpp",
-                    "helloworld2.cpp"
-                ]
-            }]
-        },
+{ 
+    "webroot": "/var/www/html",
+    "compiler": {
+        "name": "g++",
+        "args": ["-std=c++20", "-O3", "-shared", "-fPIC", "--no-gnu-unique", 
+                 "-o", "@OBJECT", "@SOURCES", "-lcgicc", "-lsoci_core", "-lsoci_mysql", "-ldl",
+                 "-lmysqlclient", "-L/lib/fleropp", "-lfleropp", "-Wl,-rpath=/lib/fleropp", "-I/usr/include/fleropp"]
+    },
+    "database": {
+        "driver": "mysql",
+        "host": "db",
+        "port": "3306",
+        "dbname": "fleropp_test",
+        "username": "root",
+        "password": "fleropp"
+    },
+    "endpoints": [
         {
-            "uri": "/haveday.elf",
+            "path": "/welcome.elf",
             "dependencies": [{
-                "sharedObject": "haveday.so",
-                "source": [
-                    "haveday1.cpp",
-                    "haveday2.cpp"
+                "object": "obj/WelcomeView.so",
+                "sources": [
+                    "welcome_view/WelcomeView.cpp"
                 ]
             }]
-        }
-    ]
+        }]
 }
 ```
 
@@ -29,176 +33,159 @@ The schema for our configuration file:
 
 ```json
 {
-    "$schema": "https://json-schema.org/draft/2019-09/schema",
-    "$id": "http://example.com/example.json",
-    "type": "object",
-    "default": {},
-    "title": "Root Schema",
-    "required": [
-        "endpoint"
-    ],
-    "properties": {
-        "endpoint": {
-            "type": "array",
-            "default": [],
-            "title": "The endpoint Schema",
-            "items": {
-                "type": "object",
-                "title": "A Schema",
-                "required": [
-                    "uri",
-                    "dependencies"
-                ],
-                "properties": {
-                    "uri": {
-                        "type": "string",
-                        "title": "The uri Schema",
-                        "examples": [
-                            "/helloworld.elf",
-                            "/haveday.elf"
-                        ]
-                    },
-                    "dependencies": {
-                        "type": "array",
-                        "title": "The dependencies Schema",
-                        "items": {
-                            "type": "object",
-                            "title": "A Schema",
-                            "required": [
-                                "sharedObject",
-                                "source"
-                            ],
-                            "properties": {
-                                "sharedObject": {
-                                    "type": "string",
-                                    "title": "The sharedObject Schema",
-                                    "examples": [
-                                        "helloworld.so",
-                                        "haveday.so"
-                                    ]
-                                },
-                                "source": {
-                                    "type": "array",
-                                    "title": "The source Schema",
-                                    "items": {
-                                        "type": "string",
-                                        "title": "A Schema",
-                                        "examples": [
-                                            "helloworld1.cpp",
-                                            "helloworld2.cpp",
-                                            "haveday1.cpp",
-                                            "haveday2.cpp"
-                                        ]
-                                    },
-                                    "examples": [
-                                        ["helloworld1.cpp",
-                                            "helloworld2.cpp"
-                                        ],
-                                        ["haveday1.cpp",
-                                            "haveday2.cpp"
-                                        ]
-                                    ]
-                                }
-                            },
-                            "examples": [{
-                                "sharedObject": "helloworld.so",
-                                "source": [
-                                    "helloworld1.cpp",
-                                    "helloworld2.cpp"
-                                ]
-                            },
-                            {
-                                "sharedObject": "haveday.so",
-                                "source": [
-                                    "haveday1.cpp",
-                                    "haveday2.cpp"
-                                ]
-                            }]
-                        },
-                        "examples": [
-                            [{
-                                "sharedObject": "helloworld.so",
-                                "source": [
-                                    "helloworld1.cpp",
-                                    "helloworld2.cpp"
-                                ]
-                            }],
-                            [{
-                                "sharedObject": "haveday.so",
-                                "source": [
-                                    "haveday1.cpp",
-                                    "haveday2.cpp"
-                                ]
-                            }]
-                        ]
-                    }
-                },
-                "examples": [{
-                    "uri": "/helloworld.elf",
-                    "dependencies": [{
-                        "sharedObject": "helloworld.so",
-                        "source": [
-                            "helloworld1.cpp",
-                            "helloworld2.cpp"
-                        ]
-                    }]
-                },
-                {
-                    "uri": "/haveday.elf",
-                    "dependencies": [{
-                        "sharedObject": "haveday.so",
-                        "source": [
-                            "haveday1.cpp",
-                            "haveday2.cpp"
-                        ]
-                    }]
-                }]
-            },
-            "examples": [
-                [{
-                    "uri": "/helloworld.elf",
-                    "dependencies": [{
-                        "sharedObject": "helloworld.so",
-                        "source": [
-                            "helloworld1.cpp",
-                            "helloworld2.cpp"
-                        ]
-                    }]
-                },
-                {
-                    "uri": "/haveday.elf",
-                    "dependencies": [{
-                        "sharedObject": "haveday.so",
-                        "source": [
-                            "haveday1.cpp",
-                            "haveday2.cpp"
-                        ]
-                    }]
-                }]
-            ]
-        }
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "webroot": {
+      "type": "string"
     },
-    "examples": [{
-        "endpoint": [{
-            "uri": "/helloworld.elf",
-            "dependencies": [{
-                "sharedObject": "helloworld.so",
-                "source": [
-                    "helloworld1.cpp",
-                    "helloworld2.cpp"
-                ]
-            }]
+    "compiler": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
         },
+        "args": {
+          "type": "array",
+          "items": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "args"
+      ]
+    },
+    "database": {
+      "type": "object",
+      "properties": {
+        "driver": {
+          "type": "string"
+        },
+        "host": {
+          "type": "string"
+        },
+        "port": {
+          "type": "string"
+        },
+        "dbname": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        },
+        "password": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "driver",
+        "host",
+        "port",
+        "dbname",
+        "username",
+        "password"
+      ]
+    },
+    "endpoints": {
+      "type": "array",
+      "items": [
         {
-            "uri": "/haveday.elf",
-            "dependencies": [{
-                "sharedObject": "haveday.so",
-                "source": [
-                    "haveday1.cpp",
-                    "haveday2.cpp"
-                ]
-            }]
-        }]
-    }]
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "dependencies": {
+              "type": "array",
+              "items": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "object": {
+                      "type": "string"
+                    },
+                    "sources": {
+                      "type": "array",
+                      "items": [
+                        {
+                          "type": "string"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "object",
+                    "sources"
+                  ]
+                }
+              ]
+            }
+          },
+          "required": [
+            "path",
+            "dependencies"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "webroot",
+    "compiler",
+    "database",
+    "endpoints"
+  ]
 }
 ```
