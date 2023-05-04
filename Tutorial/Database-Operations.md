@@ -136,3 +136,20 @@ auto n = d.from("user_info")
 .run();
 // Delete all records from the table "user_info"
 ```
+
+# Database Driver
+Flero++ has default support to mysql. However, you can extend the framework to support any relational database by implementing you own database driver.
+To start, simply implement a class that inherits from `IDatabaseDriver` and override the following methods:
+```cpp
+size_t create_entry_impl(const std::string& query, const std::vector<std::string>& bindings);
+std::vector<std::unordered_map<std::string, std::string>> read_entry_impl(const std::string& query, const std::vector<std::string>& bindings);
+size_t update_entry_impl(const std::string& query, const std::vector<std::string>& bindings);
+size_t delete_entry_impl(const std::string& query, const std::vector<std::string>& bindings); 
+```
+All methods take the same type of parameters: The `query` parameter will be the SQL statement ready for preparation (i.e. with the actual values being `?`) and the `bindings` parameter will be a `std::vector<std::string>` that contains all bindings from SQLBuilder models (`SelectModel`, `InsertModel`, `UpdateModel` and `DeleteModel`) in string. The order of the binding values in the given vector is guaranteed to be the same as the order in which the `?` placeholders appear in the query.
+
+Below are the explanation of the intended function of each method
+`create_entry_impl` will be called when users are trying to insert a record into the database table. This method should return the number of rows successfully inserted into the database table.
+`read_entry_impl` will be called when users are trying to get records from the database table. This method should return a `std::vector<std::unordered_map<std::string, std::string>>`. Each `std::unordered_map` should represent one row of queried data and the key of each entry in the `std::unordered_map` should be a column name of that row and the value being the corresponding data in that column.
+`update_entry_impl` will be called when users are trying to update records in the database table. This method should return the number of rows successfully updated in the database table.
+`delete_entry_impl` will be called when users are trying to delete records from the database table. This method should return the number of rows successfully deleted from the database table.
