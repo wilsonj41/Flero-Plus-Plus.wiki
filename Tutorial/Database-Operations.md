@@ -139,7 +139,7 @@ auto n = d.from("user_info")
 
 # Database Driver
 Flero++ has a built-in database driver implementation for mysql. You can extend the framework to support any relational database by implementing your own database driver.
-To start, simply implement a class that inherits from `IDatabaseDriver` and override the following methods:
+To start, simply implement a class that inherits from `IDatabaseDriver` defined in `IDatabaseDriver.hpp` and override the following methods:
 ```cpp
 size_t create_entry_impl(const std::string& query, const std::vector<std::string>& bindings);
 std::vector<std::unordered_map<std::string, std::string>> read_entry_impl(const std::string& query, const std::vector<std::string>& bindings);
@@ -166,3 +166,9 @@ The `host` parameter is the host name of the database server;
 The `port` parameter is the port to which the database server is listening.
 
 Please make sure to properly initialize the database driver object as the above information denoted by the constructor parameters will not be provided for any database operations after the connection to the database is established.
+
+Finally, call the following macro after your class definition so that the framework will load your database driver correctly:
+```cpp
+INIT_DB_DRIVER(CLASSNAME);
+```
+This macro is also defined in `IDatabaseDriver.hpp`
