@@ -138,7 +138,7 @@ auto n = d.from("user_info")
 ```
 
 # Database Driver
-Flero++ has default support to mysql. However, you can extend the framework to support any relational database by implementing you own database driver.
+Flero++ has a built-in database driver implementation for mysql. You can extend the framework to support any relational database by implementing you own database driver.
 To start, simply implement a class that inherits from `IDatabaseDriver` and override the following methods:
 ```cpp
 size_t create_entry_impl(const std::string& query, const std::vector<std::string>& bindings);
