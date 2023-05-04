@@ -153,3 +153,16 @@ Below are the explanation of the intended function of each method
 `read_entry_impl` will be called when users are trying to get records from the database table. This method should return a `std::vector<std::unordered_map<std::string, std::string>>`. Each `std::unordered_map` should represent one row of queried data and the key of each entry in the `std::unordered_map` should be a column name of that row and the value being the corresponding data in that column.
 `update_entry_impl` will be called when users are trying to update records in the database table. This method should return the number of rows successfully updated in the database table.
 `delete_entry_impl` will be called when users are trying to delete records from the database table. This method should return the number of rows successfully deleted from the database table.
+
+Besides, the database driver class must have a constructor like the following:
+```cpp
+public CLASSNAME(const std::string& username, const std::string& password,
+        const std::string& db, const std::string& host, const std::string& port);
+```
+The `username` parameter is the username of the database to which Flero++ is trying to connect;
+The `password` parameter is the password for the username to connect to the database;
+The `db` parameter is the name of the database to which Flero++ is trying to connect
+The `host` parameter is the host name of the database server;
+The `port` parameter is the port to which the database server is listening.
+
+Please make sure to properly initialize the database driver object as the above information denoted by the constructor parameters will not be provided for any database operations after the connection to the database is established.
