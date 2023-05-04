@@ -70,3 +70,69 @@ auto r = s.select("name", "age")
 .run();
 // Get name and age in the user_info table for all records with id greater than 10
 ```
+You can also have complex where clause conditions with `Column` object:
+```cpp
+auto r = s.select("name", "age")
+.from("user_info")
+.where(column("id", ">", "10") && column("age", ">", "18"))
+.run();
+// Get name and age in the user_info whose id is greater than 10 as well as age greater than 18
+```
+You can see that the operator `&&` is used here to indicate logical AND. This is because `column` class has overloaded the `&&` operator. In fact, the `column` class has overloaded most logical operators (`&&`, `||` but NOT `!`) as well as comparison operators (`==`, `!=`, `>=`, `<=`, `>`, `<`). The return value of the overloaded operators is a reference to the `column` object for the corresponding composite condition.
+
+### Getting SQL Statement String
+Although there is no need to get a SQL statement in string in order to do database operations, Flero++ still makes it possible with a single call. After creating the SQL statement, you can always call the `str()` method to get the corresponding SQL statement as a string. 
+
+**Note: This string is meant to be used by Flero++ when preparing the SQL statement so you will find that the actual values are replaced with a "?"
+Eg. a `.where("id", ">", "10")` will be represented as `WHERE id > ?` in the string, where the actual value (10 in this case) will be replaced by the database backend when preparing the SQL statement**
+
+All operations listed below share the same syntax as SELECT for the where clauses and getting the SQL statement as a string. Therefore, only basic examples and differences from the SELECT operation will be covered for the following operations.
+
+## INSERT queries
+To insert a record into the database, a `InsertModel` object is needed. Here is an example:
+```cpp
+InsertModel i;
+
+auto n = i.into("user_info")
+.insert("name", "Alice")
+.insert("age", "18")
+.run();
+// Insert a record with name being Alice and age being 10 into the table "user_info"
+```
+Be aware that the return value of the `run()` method on an `InsertModel` object is the number of rows that got successfully inserted into the database.
+
+## UPDATE queries
+To update records in the database, a `UpdateModel` object is needed. Here is an example:
+```cpp
+UpdateModel u;
+
+auto n = u.update("user_info")
+.set("age", "19")
+.where("name" , "=", "Alice")
+.run();
+// Update the age for the record whose name is "Alice" in the table "user_info"
+```
+Be aware that the return value of the `run()` method on an `UpdateModel` object is the number of rows that got successfully updated in the database.
+
+You can update 
+
+## DELETE queries
+To delete records from the database, a `DeleteModel` object is needed. Here is an example:
+```cpp
+DeleteModel d;
+
+auto n = d.from("user_info")
+.where("name" , "=", "Alice")
+.run();
+// Delete the record whose name is "Alice" in the table "user_info"
+```
+Be aware that the return value of the `run()` method on an `DeleteModel` object is the number of rows that got successfully deleted from the database.
+
+You can also delete **ALL** records from a table without a where clause:
+```cpp
+DeleteModel d;
+
+auto n = d.from("user_info")
+.run();
+// Delete all records from the table "user_info"
+```
