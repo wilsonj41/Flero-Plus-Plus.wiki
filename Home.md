@@ -10,7 +10,6 @@ Flero++ is a user-friendly C++ web framework that provides efficient solutions f
  - Flexible Parsing & Routing
  - HTML Templating Libraries
  - Database Access
- - bruh
 
 ## New to the project?
 - [How to build Flero++](Build Flero++)
