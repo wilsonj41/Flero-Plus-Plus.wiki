@@ -12,6 +12,6 @@ Flero++ is a user-friendly C++ web framework that provides efficient solutions f
  - Database Access
 
 ## New to the project?
-- [How to build Flero++](Build Flero++)
-- [Tutorials on various features](Tutorials)
-- [Design decisions of Flero++](Product Documentation/Product Designs)
+- [How to build Flero++](https://github.com/wilsonj41/Flero-Plus-Plus/wiki/Build-Flero--)
+- [Tutorials on various features](https://github.com/wilsonj41/Flero-Plus-Plus/wiki/Tutorials)
+- [Design decisions of Flero++](https://github.com/wilsonj41/Flero-Plus-Plus/wiki/Product-Designs)
