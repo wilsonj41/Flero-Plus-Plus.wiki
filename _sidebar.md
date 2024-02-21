@@ -1,11 +1,1 @@
-- [Home](Home)
-- [Tutorials](Tutorials)
-- [Product Documentation](Product Documentation)
-  - [Designs](Product Documentation/Product Designs)
-  - [Work Agreement](Product Documentation/Work Agreement)
-  - [Project Charter](Product Documentation/Project Charter)
-  - [Research Material](Product Documentation/Research Material)
-  - [Midterm Presentation](Midterm Presentation)
-- [Sprint Documentation](Sprint Documentation)
-  - [Meeting Agendas](Sprint Documentation/Meeting Agendas)
 
